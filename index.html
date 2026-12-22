@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#12372d">
+  <title>Cupo Cali · Reserva de transporte</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header class="site-header"><div class="shell header-inner">
+    <a href="#pasajero" class="brand"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>Cupo<span>Cali</span></a>
+    <nav aria-label="Vistas de la demo">
+      <a href="#pasajero" data-view="pasajero">Pasajero</a>
+      <a href="#operador" data-view="operador">Despacho</a>
+    </nav>
+  </div></header>
+  <div class="notice"><div class="shell"><strong>Modo demo</strong><span>Recorridos, horarios, tarifas y reservas simulados. Servicio ficticio.</span></div></div>
+  <main id="main" class="shell" aria-busy="true"><p>Cargando la demo…</p></main>
+  <script>
+    if (location.protocol === 'file:') {
+      const main = document.getElementById('main');
+      main.removeAttribute('aria-busy');
+      main.innerHTML = '<section class="panel stack"><h1>Abre Cupo Cali desde el servidor</h1><p>Extrae el archivo RAR y ejecuta <strong>Iniciar Cupo Cali.cmd</strong> dentro de la carpeta. Si el servidor ya está encendido, abre <a href="http://127.0.0.1:4173/">Cupo Cali</a>.</p></section>';
+    }
+  </script>
+  <footer class="shell footer"><strong>Cupo Cali</strong><span>Santiago de Cali, Colombia</span></footer>
+  <dialog id="dialog" aria-labelledby="dialog-title"></dialog>
+</body>
+</html>
