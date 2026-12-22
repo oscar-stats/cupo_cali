@@ -27,7 +27,17 @@ páginas HTTPS. En un celular conectado por `http://IP-DE-LA-COMPUTADORA:4173`
 la app funciona, pero sin ubicación: para tenerla hay que publicarla con HTTPS.
 
 Las paradas, sus coordenadas y las rutas predeterminadas son ficticias. Se
-definen en `stops` y `routes`, al inicio de `server.mjs`.
+definen en `stops` y `routes`, al inicio de `catalogo.mjs`.
+
+## GitHub Pages
+
+Sin servidor, la app usa `demo-api.mjs` y funciona completa en el navegador,
+también con ubicación en el celular porque Pages usa HTTPS. Las reservas se
+guardan solo en cada navegador: lo reservado en un celular no aparece en el
+Despacho de otro equipo. Para compartirlas se necesita `server.mjs`.
+
+El sitio usa `index.html`, `styles.css`, `app.js`, `catalogo.mjs` y
+`demo-api.mjs`. No subas la carpeta `data`.
 
 Para presentar desde un celular, conecta ambos equipos a la misma red privada.
 Inicia el servidor con `$env:HOST = '0.0.0.0'` y luego `node server.mjs`.

@@ -11,11 +11,22 @@ const place = { state: 'idle', message: '', position: null };
 let config;
 let trips = [];
 let originChosen = false;
+let demoApi;
 let operatorDate;
 let openId;
 let requestNumber = 0;
 
+// Un sitio estático, como GitHub Pages, no tiene /api: la demo funciona entonces dentro del navegador.
+async function start() {
+  const response = await fetch('/api/config');
+  if (response.status === 404) {
+    ({ demoApi } = await import('./demo-api.mjs'));
+    document.querySelector('.notice span').textContent += ' Las reservas se guardan solo en este navegador.';
+  }
+  return api('/config');
+}
 async function api(path, body) {
+  if (demoApi) return demoApi(path, body);
   const options = body === undefined ? {} : {
     method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body)
   };
@@ -430,7 +441,7 @@ function render() {
   else showPassenger();
 }
 try {
-  config = await api('/config');
+  config = await start();
   Object.assign(selection, { date: config.today, origin: config.stops[0].name, destination: config.urban });
   operatorDate = config.today;
   window.addEventListener('hashchange', render);
